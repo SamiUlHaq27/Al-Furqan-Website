@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-golden-1000: #ffbf00;
+  --color-golden-500: #ffcf40;
+  --color-golden-250: #ffdc73;
+
+  --color-white-1000: #ffffff;
+  --color-white-500: #787777;
+  --color-white-250: #323131;
+}
