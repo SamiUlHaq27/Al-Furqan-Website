@@ -1,4 +1,4 @@
-import { useParams, useSearchParams, NavLink } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { useEffect } from "react";
 import type { CommentType, DebateDetailsType } from "../../utils";
 import { CommentItem } from "../../components";
@@ -130,16 +130,6 @@ export function DebateDetail() {
 
   return (
     <div className="w-full max-w-5xl mx-auto animate-fade-in">
-      {/* Back Button */}
-      <div className="mb-6">
-        <NavLink
-          to="/"
-          className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-yellow-500 transition-colors"
-        >
-          &larr; Back to Timelines
-        </NavLink>
-      </div>
-
       <div className="bg-white dark:bg-[#1a1a1a] p-8 rounded-2xl border border-gray-200 dark:border-gray-800">
         <h1 className="text-3xl font-bold dark:text-white">
           Currently viewing ID: {debateId}

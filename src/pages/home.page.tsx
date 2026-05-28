@@ -193,7 +193,7 @@ export function Home() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-12">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
-            Active Debates
+            Popular Debates
           </h1>
           <p className="text-gray-500 dark:text-gray-400 mt-2">
             Explore timelines of ongoing discussions and their evidence logs.

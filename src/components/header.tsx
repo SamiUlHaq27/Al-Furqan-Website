@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { DarkModeBtn } from "./dark-mode.btn"; // Adjust this path if needed
+import { PATHS } from "../utils";
 
 export function Header() {
   // Helper function to handle active link styling
@@ -33,14 +34,11 @@ export function Header() {
 
           {/* Navigation Links (Desktop) */}
           <nav className="hidden md:flex space-x-4">
-            <NavLink to="#" className={navLinkStyle}>
+            <NavLink to={PATHS.HOME} className={navLinkStyle}>
               Home
             </NavLink>
-            <NavLink to="#" className={navLinkStyle}>
+            <NavLink to={PATHS.DEBATES_LIST} className={navLinkStyle}>
               Debates
-            </NavLink>
-            <NavLink to="#" className={navLinkStyle}>
-              Search
             </NavLink>
           </nav>
 
