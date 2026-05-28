@@ -1,0 +1,15 @@
+src/
+├── assets/          # Static files like images, icons, and fonts
+├── components/      # Global, reusable UI components (Buttons, Inputs, Modals)
+├── config/          # Environment variables and global configurations
+├── features/        # Feature-specific modules (e.g., Auth, Profile, Dashboard)
+├── hooks/           # Global custom hooks (e.g., useTheme, useAuth)
+├── layouts/         # Structural wrappers (e.g., SidebarLayout, AuthLayout)
+├── lib/             # Third-party library initializations (e.g., Axios instance)
+├── pages/           # Route-level components that compose features together
+├── routes/          # Routing configuration files
+├── services/        # API calls, organized by domain
+├── context/           # Global state management setup
+├── utils/           # Helper functions and pure logic
+├── App.jsx          # Root component mapping providers and routing
+└── main.jsx         # Application entry point
