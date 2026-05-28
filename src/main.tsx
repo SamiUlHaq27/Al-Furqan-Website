@@ -9,7 +9,7 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<App />}>
-          <Route index element={<HomeRoutes />} />
+          <Route path="*" element={<HomeRoutes />} />
           <Route path="auth/*" element={<AuthRoutes />} />
         </Route>
       </Routes>
