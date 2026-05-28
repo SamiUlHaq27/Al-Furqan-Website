@@ -1,12 +1,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ThemeContext } from "./theme.ctx";
+import { WrappedLocalStorage } from "../utils/wrappers";
 
 export function ThemeContextProvider({ children }: { children: ReactNode }) {
   const [isDarkMode, changeTheme] = useState<boolean>(
-    localStorage.getItem("theme") === "true" ? true : false,
+    WrappedLocalStorage.get("theme") === "true" ? true : false,
   );
 
   const switchTheme = () => {
+    WrappedLocalStorage.set("theme", `${!isDarkMode}`);
     changeTheme(!isDarkMode);
   };
 

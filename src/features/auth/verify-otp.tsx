@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { DarkModeBtn } from "../../components/dark-mode.btn";
 import { NavLink, useNavigate } from "react-router"; // Adjust if you are using react-router-dom
+import { PATHS } from "../../utils";
 
 export function VerifyOtp() {
   const navigate = useNavigate();
@@ -44,8 +45,7 @@ export function VerifyOtp() {
     e.preventDefault();
     const otpCode = otp.join("");
     console.log("Verifying OTP:", otpCode);
-    // Add your verification logic here
-    navigate("/login");
+    navigate(PATHS.LOGIN);
   };
 
   return (
