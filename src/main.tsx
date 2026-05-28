@@ -8,8 +8,8 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />}>
-          <Route path="*" element={<HomeRoutes />} />
+        <Route element={<App />}>
+          <Route path="/*" element={<HomeRoutes />} />
           <Route path="auth/*" element={<AuthRoutes />} />
         </Route>
       </Routes>

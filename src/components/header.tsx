@@ -26,7 +26,7 @@ export function Header() {
                 className="w-8 h-8 object-contain"
               />
               <span>
-                My<span className="text-yellow-500">App</span>
+                Al <span className="text-yellow-500">Furqan</span>
               </span>
             </NavLink>
           </div>
@@ -37,7 +37,10 @@ export function Header() {
               Home
             </NavLink>
             <NavLink to="#" className={navLinkStyle}>
-              Dashboard
+              Debates
+            </NavLink>
+            <NavLink to="#" className={navLinkStyle}>
+              Search
             </NavLink>
           </nav>
 

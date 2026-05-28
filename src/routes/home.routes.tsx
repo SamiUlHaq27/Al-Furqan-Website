@@ -7,7 +7,7 @@ export function HomeRoutes() {
   return (
     <Routes>
       <Route element={<HomeLayout />}>
-        <Route index element={<Home />} />
+        <Route path="" element={<Home />} />
         <Route path="debate/:titleSlug" element={<DebateDetail />} />
       </Route>
     </Routes>
