@@ -1,7 +1,7 @@
 import { useParams, useSearchParams } from "react-router-dom";
 import { useEffect } from "react";
-import type { CommentType, DebateDetailsType } from "../../utils";
-import { CommentItem } from "../../components";
+import type { CommentType, DebateDetailsType } from "../utils";
+import { CommentItem } from "../components";
 
 const DEBATE_DATA: DebateDetailsType = {
   id: "debate-1",
@@ -115,7 +115,7 @@ const DEBATE_DATA: DebateDetailsType = {
   ] as CommentType[],
 };
 
-export function DebateDetail() {
+export function DebateDetailsPage() {
   const { titleSlug } = useParams();
 
   const [searchParams] = useSearchParams();

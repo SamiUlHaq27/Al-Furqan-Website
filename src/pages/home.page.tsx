@@ -185,7 +185,7 @@ const DUMMY_DEBATES: DebateType[] = [
   },
 ];
 
-export function Home() {
+export function HomePage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#0a0a0a] transition-colors duration-300 p-6 md:p-12 relative">
       {/* Top Bar for Dark Mode Toggle (Optional based on your layout) */}

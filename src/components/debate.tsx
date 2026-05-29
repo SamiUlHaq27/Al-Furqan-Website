@@ -1,16 +1,14 @@
 import { NavLink } from "react-router-dom";
-import { createSlug } from "../utils"; // Adjust path as needed
+import { PATHS } from "../utils";
 import type { DebateType } from "../utils";
 import { Fragment } from "react/jsx-runtime";
 
 export function Debate({ debate }: { debate: DebateType }) {
   return (
-    // 1. Reverted back to a standard <div> instead of a <NavLink>
     <div
       key={debate.id}
       className="bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-8 transition-colors duration-300"
     >
-      {/* 2. Header Section with Flexbox for the new button */}
       <div className="mb-24 flex flex-col md:flex-row md:items-start justify-between gap-6">
         {/* Left Side: Title and Date */}
         <div>
@@ -40,9 +38,8 @@ export function Debate({ debate }: { debate: DebateType }) {
           </div>
         </div>
 
-        {/* 3. Right Side: The dedicated Action Button */}
         <NavLink
-          to={`/debate/${createSlug(debate.title)}?id=${debate.id}`}
+          to={PATHS.DEBATE_DETAILS(debate.title, debate.id)}
           className="inline-flex items-center justify-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-lg text-white dark:text-black bg-yellow-500 hover:bg-yellow-600 transition-colors shadow-sm whitespace-nowrap"
         >
           View Full Debate
@@ -62,7 +59,6 @@ export function Debate({ debate }: { debate: DebateType }) {
         </NavLink>
       </div>
 
-      {/* ... The rest of your Timeline Wrapper stays exactly the same here ... */}
       <div className="w-full overflow-x-auto py-8 hide-scrollbar">
         <div className="relative w-max px-12">
           {/* The continuous central line - stretches perfectly along with the w-max width */}

@@ -37,7 +37,7 @@ export function Header() {
             <NavLink to={PATHS.HOME} className={navLinkStyle}>
               Home
             </NavLink>
-            <NavLink to={PATHS.DEBATES_LIST} className={navLinkStyle}>
+            <NavLink to={PATHS.DEBATE_DIRECTORY} className={navLinkStyle}>
               Debates
             </NavLink>
           </nav>

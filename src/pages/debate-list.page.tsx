@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { createSlug } from "../utils"; // Adjust path as needed
+import { createSlug, PATHS } from "../utils"; // Adjust path as needed
 
 // --- Minimal Dummy Data ---
 const DEBATES_LIST = [
@@ -53,7 +53,7 @@ const DEBATES_LIST = [
   },
 ];
 
-export function DebateList() {
+export function DebateDirectoryPage() {
   return (
     <div className="w-full animate-fade-in p-6 bg-gray-50 dark:bg-[#0a0a0a]">
       {/* Header, CTA, & Search Bar */}
@@ -65,7 +65,7 @@ export function DebateList() {
           </h1>
 
           <NavLink
-            to="/create-debate"
+            to={PATHS.CREATE_DEBATE}
             className="inline-flex items-center justify-center px-5 py-2.5 bg-yellow-500 hover:bg-yellow-600 text-white dark:text-black rounded-xl shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
           >
             <svg

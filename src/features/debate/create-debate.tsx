@@ -1,4 +1,3 @@
-import { NavLink } from "react-router-dom";
 import { useState } from "react";
 
 export function CreateDebate() {
@@ -49,29 +48,6 @@ export function CreateDebate() {
 
   return (
     <div className="w-full max-w-3xl mx-auto animate-fade-in p-6">
-      {/* Back Button */}
-      <div className="mb-6">
-        <NavLink
-          to="/debates"
-          className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
-        >
-          <svg
-            className="w-4 h-4 mr-1"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M10 19l-7-7m0 0l7-7m-7 7h18"
-            />
-          </svg>
-          Back to Directory
-        </NavLink>
-      </div>
-
       <div className="bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-8 transition-colors duration-300">
         <div className="mb-8 border-b border-gray-200 dark:border-gray-800 pb-6">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
