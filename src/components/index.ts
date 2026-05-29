@@ -1,4 +1,4 @@
-export * from "./comment";
+export * from "./comment-item";
 export * from "./dark-mode.btn";
 export * from "./debate";
 export * from "./footer";

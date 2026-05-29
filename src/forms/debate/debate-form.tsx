@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function CreateDebate() {
+export function DebateForm() {
   // State for dynamic options
   const [options, setOptions] = useState<string[]>(["", ""]);
 

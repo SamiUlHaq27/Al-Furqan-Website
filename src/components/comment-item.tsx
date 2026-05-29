@@ -1,20 +1,23 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import type { CommentType } from "../utils";
+import { CommentForm } from "../forms";
 
 export function CommentItem({ comment }: { comment: CommentType }) {
-  // Local state to track if THIS specific comment has its replies open
   const [showReplies, setShowReplies] = useState(false);
+  const [showReplyForm, setShowReplyForm] = useState(false);
+
+  const toggleReplyForm = useCallback(() => {
+    setShowReplyForm((prev) => !prev);
+  }, []);
 
   return (
     <div className="flex gap-4">
-      {/* Avatar */}
       <div className="shrink-0">
         <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 font-bold text-sm">
           {comment.author.charAt(0)}
         </div>
       </div>
 
-      {/* Comment Content */}
       <div className="grow">
         <div className="flex items-baseline gap-2 mb-1">
           <span className="font-semibold text-gray-900 dark:text-white">
@@ -31,7 +34,7 @@ export function CommentItem({ comment }: { comment: CommentType }) {
           >
             {comment.role}
           </span>
-          <span className="text-xs text-gray-500 dark:text-gray-500 ml-auto">
+          <span className="text-xs text-gray-500 ml-auto">
             {comment.timeAgo}
           </span>
         </div>
@@ -40,9 +43,7 @@ export function CommentItem({ comment }: { comment: CommentType }) {
           {comment.content}
         </p>
 
-        {/* Action Bar */}
         <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-gray-500 dark:text-gray-400 mt-3 mb-4">
-          {/* Upvote / Downvote */}
           <div className="flex items-center gap-1 bg-gray-50 dark:bg-[#2a2a2a] rounded-lg p-1 border border-gray-200 dark:border-gray-700">
             <button
               className="p-1 hover:text-green-600 dark:hover:text-green-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"
@@ -85,8 +86,12 @@ export function CommentItem({ comment }: { comment: CommentType }) {
             </button>
           </div>
 
-          {/* Reply */}
-          <button className="flex items-center gap-1 hover:text-yellow-600 dark:hover:text-yellow-500 transition-colors">
+          {/* NEW: Toggle Reply Form onClick */}
+          <button
+            type="button"
+            onClick={toggleReplyForm}
+            className={`flex items-center gap-1 transition-colors ${showReplyForm ? "text-yellow-600 dark:text-yellow-500" : "hover:text-yellow-600 dark:hover:text-yellow-500"}`}
+          >
             <svg
               className="w-4 h-4"
               fill="none"
@@ -103,7 +108,6 @@ export function CommentItem({ comment }: { comment: CommentType }) {
             Reply
           </button>
 
-          {/* TOGGLE REPLIES BUTTON */}
           {comment.replies && comment.replies.length > 0 && (
             <button
               onClick={() => setShowReplies(!showReplies)}
@@ -128,7 +132,8 @@ export function CommentItem({ comment }: { comment: CommentType }) {
             </button>
           )}
 
-          {/* Flag Irrelevant */}
+          <div className="h-4 w-px bg-gray-300 dark:bg-gray-700 hidden sm:block"></div>
+
           <button className="flex items-center gap-1 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
             <svg
               className="w-4 h-4"
@@ -143,33 +148,36 @@ export function CommentItem({ comment }: { comment: CommentType }) {
                 d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            Mark Irrelevant
-          </button>
-
-          {/* Flag Fake */}
-          <button className="flex items-center gap-1 hover:text-red-600 dark:hover:text-red-500 transition-colors">
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-              />
-            </svg>
-            Mark Fake
+            Flag Irrelevant
           </button>
         </div>
 
-        {/* NESTED REPLIES CONTAINER */}
+        {/* NEW: Render the nested Reply form directly below the action bar */}
+        {/* {showReplyForm && (
+          <div className="mt-4 mb-6">
+            <CommentForm
+              onCancel={() => setShowReplyForm(false)}
+              submitText="Post Reply"
+            />
+          </div>
+        )} */}
+        {/* TEMPORARY DIAGNOSTIC TEST */}
+        {showReplyForm && (
+          <div className="mt-4 mb-6 border-4 border-red-500 p-4 bg-red-50">
+            <h2 className="text-red-600 font-bold mb-2">
+              IF YOU SEE THIS, THE BUTTON WORKS!
+            </h2>
+
+            <CommentForm
+              onCancel={() => setShowReplyForm(false)}
+              submitText="Post Reply"
+            />
+          </div>
+        )}
+
         {showReplies && comment.replies && (
           <div className="mt-4 pl-6 border-l-2 border-gray-200 dark:border-gray-800 space-y-6">
             {comment.replies.map((reply) => (
-              // This is the magic part: The component calls itself!
               <CommentItem key={reply.id} comment={reply} />
             ))}
           </div>

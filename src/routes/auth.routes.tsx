@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router";
-import { Login, Signup, VerifyOtp } from "../features";
+import { Login, Signup, VerifyOtp } from "../forms";
 import { AuthLayout } from "../layout";
 
 export function AuthRoutes() {
