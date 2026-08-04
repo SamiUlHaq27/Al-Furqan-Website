@@ -14,6 +14,7 @@ export type DebateType = {
   id: string;
   title: string;
   startedAt: string;
+  imageUrl?: string;
   events: TimelineEventType[];
 };
 
@@ -33,7 +34,7 @@ export type CommentType = {
   role: "Agreed" | "Disagreed" | "Neutral";
   content: string;
   timeAgo: string;
-  upvotes: number;
-  downvotes: number;
+  up_votes: number;
+  down_votes: number;
   replies?: CommentType[];
 };

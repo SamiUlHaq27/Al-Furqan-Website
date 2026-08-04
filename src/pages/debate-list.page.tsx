@@ -87,7 +87,7 @@ export function DebateDirectoryPage() {
 
         {/* Search & Filter */}
         <div className="flex flex-col sm:flex-row gap-4">
-          <div className="relative flex-grow">
+          <div className="relative grow">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
               <svg
                 className="h-5 w-5 text-gray-400"
@@ -110,7 +110,7 @@ export function DebateDirectoryPage() {
             />
           </div>
 
-          <select className="px-4 py-3.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none min-w-[180px] shadow-sm cursor-pointer">
+          <select className="px-4 py-3.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none min-w-45 shadow-sm cursor-pointer">
             <option value="all">All Categories</option>
             <option value="tech">Technology & AI</option>
             <option value="civics">Civics & Policy</option>
@@ -152,7 +152,7 @@ export function DebateDirectoryPage() {
             </h2>
 
             {/* Spacer pushes the footer to the bottom evenly across all cards */}
-            <div className="flex-grow"></div>
+            <div className="grow"></div>
 
             {/* Bottom Row: Meta Info */}
             <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 pt-4 border-t border-gray-100 dark:border-gray-800/60 mt-4">

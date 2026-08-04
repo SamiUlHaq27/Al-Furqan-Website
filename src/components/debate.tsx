@@ -7,9 +7,9 @@ export function Debate({ debate }: { debate: DebateType }) {
   return (
     <div
       key={debate.id}
-      className="bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-8 transition-colors duration-300"
+      className="bg-white dark:bg-[#1a1a1a] shadow-sm border border-gray-200 dark:border-gray-800 p-8 transition-colors duration-300"
     >
-      <div className="mb-24 flex flex-col md:flex-row md:items-start justify-between gap-6">
+      <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
         {/* Left Side: Title and Date */}
         <div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
@@ -65,7 +65,7 @@ export function Debate({ debate }: { debate: DebateType }) {
           <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 bg-gray-300 dark:bg-gray-700 rounded-full z-0"></div>
 
           {/* 2. FIXED: Changed auto-cols-fr to auto-cols-[200px] */}
-          <div className="grid grid-rows-[1fr_auto_1fr] grid-flow-col auto-cols-[200px] relative z-10">
+          <div className="grid grid-rows-[1fr_auto_1fr] grid-flow-col auto-cols-50 relative z-10">
             {debate.events.map((event, index) => {
               const isTop = index % 2 === 0;
 
@@ -83,7 +83,7 @@ export function Debate({ debate }: { debate: DebateType }) {
                         <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-200">
                           {event.title}
                         </h4>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed max-w-[160px]">
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed max-w-40">
                           {event.description}
                         </p>
                       </>
@@ -111,7 +111,7 @@ export function Debate({ debate }: { debate: DebateType }) {
                         <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-200">
                           {event.title}
                         </h4>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed max-w-[160px]">
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed max-w-40">
                           {event.description}
                         </p>
                       </>

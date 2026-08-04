@@ -64,7 +64,7 @@ export function CommentItem({ comment }: { comment: CommentType }) {
               </svg>
             </button>
             <span className="px-1 text-gray-700 dark:text-gray-300">
-              {comment.upvotes - comment.downvotes}
+              {comment.up_votes - comment.down_votes}
             </span>
             <button
               className="p-1 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"

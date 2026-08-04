@@ -11,3 +11,5 @@ export const PATHS = {
   },
   CREATE_DEBATE: "/debate/create",
 } as const;
+
+export const BASE_URL = window.location.origin;

@@ -81,8 +81,8 @@ const DUMMY_DEBATE = {
       content:
         "If we don't weight the votes based on evidence quality, the ledger will just become another popularity contest. We need a mathematical barrier against bot farms.",
       timeAgo: "2 hours ago",
-      upvotes: 45,
-      downvotes: 3,
+      up_votes: 45,
+      down_votes: 3,
     },
     {
       id: "c2",
@@ -91,8 +91,8 @@ const DUMMY_DEBATE = {
       content:
         "Weighted voting inherently creates an oligarchy of early adopters. The 'Truth Ledger' should rely on peer review consensus, not just a score multiplier.",
       timeAgo: "5 hours ago",
-      upvotes: 28,
-      downvotes: 12,
+      up_votes: 28,
+      down_votes: 12,
       replies: [
         {
           id: "r1",
@@ -101,8 +101,8 @@ const DUMMY_DEBATE = {
           content:
             "Could we implement a decaying weight system? Your reputation gives you a boost, but that boost fades if you don't consistently provide verified sources.",
           timeAgo: "4 hours ago",
-          upvotes: 15,
-          downvotes: 1,
+          up_votes: 15,
+          down_votes: 1,
         },
       ],
     },
@@ -168,7 +168,7 @@ function CommentItem({ comment }: { comment: CommentType }) {
               </svg>
             </button>
             <span className="px-1 text-gray-700 dark:text-gray-300">
-              {comment.upvotes - comment.downvotes}
+              {comment.up_votes - comment.down_votes}
             </span>
             <button
               className="p-1 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"
@@ -363,7 +363,7 @@ export function DebateDetailsPage() {
               <div className="relative w-max px-12 min-w-full">
                 <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 bg-gray-300 dark:bg-gray-700 rounded-full z-0"></div>
 
-                <div className="grid grid-rows-[1fr_auto_1fr] grid-flow-col auto-cols-[200px] relative z-10">
+                <div className="grid grid-rows-[1fr_auto_1fr] grid-flow-col auto-cols-50 relative z-10">
                   {debate.events.map((event, index) => {
                     const isTop = index % 2 === 0;
                     return (
