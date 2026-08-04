@@ -1,5 +1,6 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import { DarkModeBtn } from "./dark-mode.btn"; // Adjust this path if needed
+import { PATHS } from "../utils";
 
 export function Header() {
   // Helper function to handle active link styling
@@ -15,7 +16,7 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo Section */}
-          <div className="flex-shrink-0 flex items-center">
+          <div className="shrink-0 flex items-center">
             <NavLink
               to="#"
               className="text-xl font-bold text-black dark:text-white flex items-center gap-2"
@@ -26,18 +27,18 @@ export function Header() {
                 className="w-8 h-8 object-contain"
               />
               <span>
-                My<span className="text-yellow-500">App</span>
+                Al <span className="text-yellow-500">Furqan</span>
               </span>
             </NavLink>
           </div>
 
           {/* Navigation Links (Desktop) */}
           <nav className="hidden md:flex space-x-4">
-            <NavLink to="#" className={navLinkStyle}>
+            <NavLink to={PATHS.HOME} className={navLinkStyle}>
               Home
             </NavLink>
-            <NavLink to="#" className={navLinkStyle}>
-              Dashboard
+            <NavLink to={PATHS.DEBATE_DIRECTORY} className={navLinkStyle}>
+              Debates
             </NavLink>
           </nav>
 

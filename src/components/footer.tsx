@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,11 +13,13 @@ export function Footer() {
               to="#"
               className="text-xl font-bold text-black dark:text-white flex items-center gap-2 mb-4"
             >
-              <div className="w-8 h-8 bg-yellow-500 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">M</span>
-              </div>
+              <img
+                src="/al-furqan-round-200x200.png"
+                alt="MyApp Logo"
+                className="w-8 h-8 object-contain"
+              />
               <span>
-                My<span className="text-yellow-500">App</span>
+                Al <span className="text-yellow-500">Furqan</span>
               </span>
             </NavLink>
             <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xs">

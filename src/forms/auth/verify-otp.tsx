@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { DarkModeBtn } from "../../components/dark-mode.btn";
-import { NavLink, useNavigate } from "react-router"; // Adjust if you are using react-router-dom
+import { NavLink, useNavigate } from "react-router"; // Adjust if you are using react-router
 import { PATHS } from "../../utils";
 
 export function VerifyOtp() {
