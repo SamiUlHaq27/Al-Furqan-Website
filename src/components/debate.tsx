@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import { PATHS } from "../utils";
 import type { DebateType } from "../utils";
 import { Fragment } from "react/jsx-runtime";

@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import { DarkModeBtn } from "./dark-mode.btn"; // Adjust this path if needed
 import { PATHS } from "../utils";
 

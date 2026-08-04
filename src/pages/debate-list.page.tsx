@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import { createSlug, PATHS } from "../utils"; // Adjust path as needed
 
 // --- Minimal Dummy Data ---

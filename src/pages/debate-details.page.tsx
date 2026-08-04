@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import { useState, Fragment } from "react";
 import type { CommentType, TimelineEventType } from "../utils";
 import { CommentForm } from "../forms";
