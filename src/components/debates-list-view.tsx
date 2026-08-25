@@ -17,7 +17,7 @@ export function DebatesListView({ debates }: { debates: DebateType[] }) {
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row 2 flex-1 min-h-0 rounded-3xl shadow-sm border border-gray-200 dark:border-gray-800">
+      <div className="flex flex-col lg:flex-row 2 flex-1 min-h-0 rounded-3xl shadow-sm border-2 border-gray-200 dark:border-gray-900">
         {/* Left Column: Navigation / Master List */}
         <div className="w-full lg:w-1/3 flex flex-col gap-3 overflow-y-auto p-2 pb-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none">
           {debates.map((debate) => (

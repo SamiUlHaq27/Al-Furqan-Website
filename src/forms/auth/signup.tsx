@@ -185,7 +185,7 @@ export function Signup() {
         <p>
           Already have an account?{" "}
           <NavLink
-            to="/login"
+            to={PATHS.LOGIN}
             className="text-yellow-600 dark:text-yellow-500 hover:underline font-medium"
           >
             Login now
