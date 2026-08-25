@@ -48,7 +48,7 @@ export function Header() {
 
             <NavLink
               to="#"
-              className="hidden md:inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-yellow-500 hover:bg-yellow-600 dark:text-black transition-colors"
+              className="hidden md:inline-flex items-center justify-center button1"
             >
               Sign In
             </NavLink>

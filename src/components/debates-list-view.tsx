@@ -5,7 +5,7 @@ export function DebatesListView({ debates }: { debates: DebateType[] }) {
   const [activeDebate, setActiveDebate] = useState(debates[0]);
 
   return (
-    <div className="max-w-7xl mx-auto p-6 md:p-12 h-screen flex flex-col bg-gray-50 dark:bg-[#0a0a0a]">
+    <div className="max-w-7xl mx-auto p-6 md:p-12 h-screen flex flex-col">
       <div className="flex justify-between items-end mb-6">
         <div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">

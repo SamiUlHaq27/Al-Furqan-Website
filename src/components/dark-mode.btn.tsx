@@ -13,7 +13,7 @@ export function DarkModeBtn() {
     >
       {isDarkMode ? (
         <svg
-          className="w-6 h-6"
+          className="w-4 h-4"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -28,7 +28,7 @@ export function DarkModeBtn() {
         </svg>
       ) : (
         <svg
-          className="w-6 h-6"
+          className="w-4 h-4"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"

@@ -7,7 +7,9 @@ export function MainLayout() {
       {/* Header */}
       <Header />
       {/* Content */}
-      <Outlet />
+      <div className="dark:bg-white-250">
+        <Outlet />
+      </div>
       {/* Footer */}
       <Footer />
     </>

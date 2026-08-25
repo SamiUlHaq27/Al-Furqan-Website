@@ -1,9 +1,8 @@
-import { NavLink } from "react-router";
 import { useState, Fragment } from "react";
 import type { CommentType, TimelineEventType } from "../utils";
 import { CommentForm } from "../forms";
+import { CommentItem } from "../components";
 
-// --- 2. SINGLE UNIFIED DUMMY DATA CONSTANT ---
 const DUMMY_DEBATE = {
   id: "debate-1",
   title: "Standardizing Weighted Voting for the Truth Ledger",
@@ -72,6 +71,57 @@ const DUMMY_DEBATE = {
         </svg>
       ),
     },
+    {
+      id: "evt-3",
+      date: "October 2025",
+      title: "Beta Launch",
+      description: "Opened platform to initial cohort of 500 reviewers.",
+      colorBg: "bg-purple-600",
+      colorText: "text-purple-600",
+      icon: (
+        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            fillRule="evenodd"
+            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+            clipRule="evenodd"
+          />
+        </svg>
+      ),
+    },
+    {
+      id: "evt-3",
+      date: "October 2025",
+      title: "Beta Launch",
+      description: "Opened platform to initial cohort of 500 reviewers.",
+      colorBg: "bg-purple-600",
+      colorText: "text-purple-600",
+      icon: (
+        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            fillRule="evenodd"
+            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+            clipRule="evenodd"
+          />
+        </svg>
+      ),
+    },
+    {
+      id: "evt-3",
+      date: "October 2025",
+      title: "Beta Launch",
+      description: "Opened platform to initial cohort of 500 reviewers.",
+      colorBg: "bg-purple-600",
+      colorText: "text-purple-600",
+      icon: (
+        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            fillRule="evenodd"
+            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+            clipRule="evenodd"
+          />
+        </svg>
+      ),
+    },
   ] as TimelineEventType[],
   comments: [
     {
@@ -103,230 +153,44 @@ const DUMMY_DEBATE = {
           timeAgo: "4 hours ago",
           up_votes: 15,
           down_votes: 1,
+          replies: [
+            {
+              id: "r1",
+              author: "Elena Rodriguez",
+              role: "Neutral",
+              content:
+                "Could we implement a decaying weight system? Your reputation gives you a boost, but that boost fades if you don't consistently provide verified sources.",
+              timeAgo: "4 hours ago",
+              up_votes: 15,
+              down_votes: 1,
+              replies: [
+                {
+                  id: "r1",
+                  author: "Elena Rodriguez",
+                  role: "Neutral",
+                  content:
+                    "Could we implement a decaying weight system? Your reputation gives you a boost, but that boost fades if you don't consistently provide verified sources.",
+                  timeAgo: "4 hours ago",
+                  up_votes: 15,
+                  down_votes: 1,
+                },
+              ],
+            },
+          ],
         },
       ],
     },
   ] as CommentType[],
 };
 
-// --- 3. COMMENT COMPONENT (Handles Nested Replies) ---
-function CommentItem({ comment }: { comment: CommentType }) {
-  const [showReplies, setShowReplies] = useState(false);
-  const [showReplyForm, setShowReplyForm] = useState(false);
-
-  return (
-    <div className="flex gap-4">
-      <div className="shrink-0">
-        <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 font-bold text-sm">
-          {comment.author.charAt(0)}
-        </div>
-      </div>
-
-      <div className="grow">
-        <div className="flex items-baseline gap-2 mb-1">
-          <span className="font-semibold text-gray-900 dark:text-white">
-            {comment.author}
-          </span>
-          <span
-            className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-              comment.role === "Agreed"
-                ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                : comment.role === "Disagreed"
-                  ? "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
-                  : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400"
-            }`}
-          >
-            {comment.role}
-          </span>
-          <span className="text-xs text-gray-500 ml-auto">
-            {comment.timeAgo}
-          </span>
-        </div>
-
-        <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed mb-3">
-          {comment.content}
-        </p>
-
-        <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-gray-500 dark:text-gray-400 mt-3 mb-4">
-          <div className="flex items-center gap-1 bg-gray-50 dark:bg-[#2a2a2a] rounded-lg p-1 border border-gray-200 dark:border-gray-700">
-            <button
-              className="p-1 hover:text-green-600 dark:hover:text-green-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"
-              title="Upvote"
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M5 15l7-7 7 7"
-                />
-              </svg>
-            </button>
-            <span className="px-1 text-gray-700 dark:text-gray-300">
-              {comment.up_votes - comment.down_votes}
-            </span>
-            <button
-              className="p-1 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"
-              title="Downvote"
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </button>
-          </div>
-
-          <button
-            className="flex items-center gap-1 hover:text-yellow-600 dark:hover:text-yellow-500 transition-colors"
-            onClick={() => setShowReplyForm(!showReplyForm)}
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"
-              />
-            </svg>
-            Reply
-          </button>
-
-          {comment.replies && comment.replies.length > 0 && (
-            <button
-              onClick={() => setShowReplies(!showReplies)}
-              className="flex items-center gap-1 text-yellow-600 dark:text-yellow-500 hover:text-yellow-700 dark:hover:text-yellow-400 font-semibold transition-colors"
-            >
-              <svg
-                className={`w-4 h-4 transform transition-transform ${showReplies ? "rotate-180" : ""}`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-              {showReplies
-                ? "Hide replies"
-                : `View ${comment.replies.length} replies`}
-            </button>
-          )}
-
-          <div className="h-4 w-px bg-gray-300 dark:bg-gray-700 hidden sm:block"></div>
-
-          <button className="flex items-center gap-1 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-            Flag Irrelevant
-          </button>
-
-          <button className="flex items-center gap-1 hover:text-red-600 dark:hover:text-red-500 transition-colors">
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-              />
-            </svg>
-            Flag Fake
-          </button>
-        </div>
-
-        {showReplyForm && (
-          <div className="mt-4 mb-6">
-            <CommentForm
-              onCancel={() => setShowReplyForm(false)}
-              submitText="Post Reply"
-            />
-          </div>
-        )}
-
-        {showReplies && comment.replies && (
-          <div className="mt-4 pl-6 border-l-2 border-gray-200 dark:border-gray-800 space-y-6">
-            {comment.replies.map((reply) => (
-              <CommentItem key={reply.id} comment={reply} />
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// --- 4. MAIN PAGE COMPONENT ---
 export function DebateDetailsPage() {
   const debate = DUMMY_DEBATE;
   const [showCommentForm, setShowCommentForm] = useState(false);
 
   return (
     <div className="w-full max-w-7xl mx-auto animate-fade-in p-6">
-      {/* Back Button */}
-      <div className="mb-6">
-        <NavLink
-          to="/debates"
-          className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
-        >
-          <svg
-            className="w-4 h-4 mr-1"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M10 19l-7-7m0 0l7-7m-7 7h18"
-            />
-          </svg>
-          Back to Directory
-        </NavLink>
-      </div>
-
-      {/* Main Grid Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* ========================================= */}
-        {/* LEFT COLUMN: TIMELINE & COMMENTS          */}
-        {/* ========================================= */}
+        {/* Main */}
         <div className="lg:col-span-2 space-y-8">
           {/* Timeline Card */}
           <div className="bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-8 transition-colors duration-300">
@@ -419,7 +283,6 @@ export function DebateDetailsPage() {
 
           {/* Discussion Section */}
           <div className="bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-8 transition-colors duration-300">
-            {/* Header with Toggle Button */}
             <div className="flex items-center justify-between mb-8 border-b border-gray-200 dark:border-gray-800 pb-4">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                 Discussion ({debate.comments.length})
@@ -436,7 +299,6 @@ export function DebateDetailsPage() {
               </button>
             </div>
 
-            {/* Conditionally Render the Form */}
             {showCommentForm && (
               <CommentForm onCancel={() => setShowCommentForm(false)} />
             )}
@@ -450,9 +312,7 @@ export function DebateDetailsPage() {
           </div>
         </div>
 
-        {/* ========================================= */}
-        {/* RIGHT COLUMN: SIDEBAR                     */}
-        {/* ========================================= */}
+        {/* Sidebar */}
         <div className="lg:col-span-1 space-y-6">
           {/* Sidebar Card 1: AI Summary */}
           <div className="bg-yellow-50 dark:bg-yellow-900/10 rounded-2xl border border-yellow-200 dark:border-yellow-900/30 p-6 relative">

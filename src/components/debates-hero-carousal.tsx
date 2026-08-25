@@ -56,7 +56,7 @@ export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
 
             {/* Gradient Overlay for Text Readability */}
             <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-transparent"></div>
-            <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent"></div>
+            {/* <div className="absolute inset-0 bg-linear-to-t from-golden-250/80 dark:from-black/80 via-transparent to-transparent"></div> */}
 
             {/* Slide Content aligned to the left grid */}
             <div className="relative z-20 h-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-center">
@@ -74,7 +74,7 @@ export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
                 {debate.title}
               </h2>
 
-              <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl drop-shadow-md">
+              <p className="text-lg md:text-xl text-white mb-8 max-w-2xl drop-shadow-md">
                 Started on{" "}
                 {new Date(debate.startedAt).toLocaleDateString("en-US", {
                   month: "long",
@@ -87,7 +87,7 @@ export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
               <div className="flex items-center gap-4">
                 <NavLink
                   to={`/debate/${createSlug(debate.title)}?id=${debate.id}`}
-                  className="px-8 py-3.5 bg-yellow-500 hover:bg-yellow-400 text-black font-semibold rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+                  className="button1"
                 >
                   Explore Timeline
                 </NavLink>
