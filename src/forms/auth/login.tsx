@@ -1,10 +1,13 @@
+"use client";
+
 import { useState } from "react";
-import { NavLink, useNavigate } from "react-router";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { PATHS } from "../../utils";
 import { WrappedCookies, WrappedLocalStorage } from "../../utils/wrappers";
 
 export function Login() {
-  const navigate = useNavigate();
+  const router = useRouter();
   // Explicitly type your state variables
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [email, setEmail] = useState<string>("");
@@ -16,7 +19,7 @@ export function Login() {
     console.log("Authenticating:", { email, password });
     WrappedCookies.set("token", "12345678");
     WrappedLocalStorage.set("role", "user");
-    navigate(PATHS.HOME);
+    router.push(PATHS.HOME);
   };
 
   return (
@@ -165,7 +168,7 @@ export function Login() {
         <button
           onClick={() => {
             WrappedLocalStorage.set("role", "guest");
-            navigate(PATHS.HOME);
+            router.push(PATHS.HOME);
           }}
           type="button"
           className="bg-transparent border-none text-gray-500 dark:text-gray-400 text-sm font-medium p-2 transition-colors duration-200 hover:text-gray-900 dark:hover:text-white hover:underline decoration-[#d4af37] underline-offset-4"
@@ -176,13 +179,13 @@ export function Login() {
 
       <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
         <p>
-          Don't have an account?{" "}
-          <NavLink
-            to={PATHS.SIGNUP}
+          Don&apos;t have an account?{" "}
+          <Link
+            href={PATHS.SIGNUP}
             className="text-yellow-600 dark:text-yellow-500 hover:underline font-medium"
           >
             Sign up now
-          </NavLink>
+          </Link>
         </p>
       </div>
     </div>

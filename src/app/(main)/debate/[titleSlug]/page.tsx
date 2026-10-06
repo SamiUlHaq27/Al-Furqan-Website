@@ -1,7 +1,9 @@
+"use client";
+
 import { useState, Fragment } from "react";
-import type { CommentType, TimelineEventType } from "../utils";
-import { CommentForm } from "../forms";
-import { CommentItem } from "../components";
+import type { CommentType, TimelineEventType } from "@/utils";
+import { CommentForm } from "@/forms";
+import { CommentItem } from "@/components";
 
 const DUMMY_DEBATE = {
   id: "debate-1",
@@ -183,7 +185,7 @@ const DUMMY_DEBATE = {
   ] as CommentType[],
 };
 
-export function DebateDetailsPage() {
+export default function DebateDetailsPage() {
   const debate = DUMMY_DEBATE;
   const [showCommentForm, setShowCommentForm] = useState(false);
 

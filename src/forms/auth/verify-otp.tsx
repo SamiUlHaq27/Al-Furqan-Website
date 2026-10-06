@@ -1,10 +1,13 @@
+"use client";
+
 import { useState, useRef } from "react";
 import { DarkModeBtn } from "../../components/dark-mode.btn";
-import { NavLink, useNavigate } from "react-router"; // Adjust if you are using react-router
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { PATHS } from "../../utils";
 
 export function VerifyOtp() {
-  const navigate = useNavigate();
+  const router = useRouter();
   // State for 6-digit OTP
   const [otp, setOtp] = useState<string[]>(new Array(6).fill(""));
 
@@ -45,7 +48,7 @@ export function VerifyOtp() {
     e.preventDefault();
     const otpCode = otp.join("");
     console.log("Verifying OTP:", otpCode);
-    navigate(PATHS.LOGIN);
+    router.push(PATHS.LOGIN);
   };
 
   return (
@@ -60,7 +63,7 @@ export function VerifyOtp() {
             Verify Your Email
           </h2>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            We've sent a 6-digit verification code to your email.
+            We&apos;ve sent a 6-digit verification code to your email.
           </p>
         </div>
 
@@ -94,7 +97,7 @@ export function VerifyOtp() {
 
         <div className="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
           <p>
-            Didn't receive the code?{" "}
+            Didn&apos;t receive the code?{" "}
             <button
               type="button"
               className="text-yellow-600 dark:text-yellow-500 hover:underline font-medium bg-transparent border-none p-0 cursor-pointer"
@@ -104,12 +107,12 @@ export function VerifyOtp() {
             </button>
           </p>
           <div className="mt-4">
-            <NavLink
-              to="/login"
+            <Link
+              href={PATHS.LOGIN}
               className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors text-sm font-medium"
             >
               ← Back to login
-            </NavLink>
+            </Link>
           </div>
         </div>
       </div>

@@ -1,9 +1,9 @@
-import type { DebateType } from "../utils";
+import type { DebateType } from "@/utils";
 import {
   DebatesCardsCarousel,
   DebatesHeroCarousal,
   DebatesListView,
-} from "../components";
+} from "@/components";
 
 const DUMMY_DEBATES: DebateType[] = [
   {
@@ -442,7 +442,7 @@ const DUMMY_DEBATES: DebateType[] = [
   },
 ];
 
-export function HomePage() {
+export default function HomePage() {
   return (
     <>
       <DebatesHeroCarousal debates={DUMMY_DEBATES} />

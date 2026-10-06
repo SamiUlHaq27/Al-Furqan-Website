@@ -1,6 +1,8 @@
+"use client";
+
 import { useState, useEffect } from "react";
-import { NavLink } from "react-router";
-import { BASE_URL, createSlug, type DebateType } from "../utils";
+import Link from "next/link";
+import { createSlug, type DebateType } from "../utils";
 
 export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -34,8 +36,8 @@ export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
         const bgImage =
           debate.imageUrl ||
           (index % 2 == 0
-            ? BASE_URL + "/images/debate-1.png"
-            : BASE_URL + "/images/debate-2.png");
+            ? "/images/debate-1.png"
+            : "/images/debate-2.png");
 
         return (
           <div
@@ -85,12 +87,12 @@ export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
               </p>
 
               <div className="flex items-center gap-4">
-                <NavLink
-                  to={`/debate/${createSlug(debate.title)}?id=${debate.id}`}
+                <Link
+                  href={`/debate/${createSlug(debate.title)}?id=${debate.id}`}
                   className="button1"
                 >
                   Explore Timeline
-                </NavLink>
+                </Link>
                 <div className="text-gray-300 font-medium px-4">
                   {debate.events?.length || 0} Key Events
                 </div>
