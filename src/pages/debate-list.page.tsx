@@ -55,7 +55,7 @@ const DEBATES_LIST = [
 
 export function DebateDirectoryPage() {
   return (
-    <div className="w-full animate-fade-in p-6 bg-gray-50 dark:bg-[#0a0a0a]">
+    <div className="w-full animate-fade-in p-6">
       {/* Header, CTA, & Search Bar */}
       <div className="mb-10">
         {/* NEW: Flex container for Title and Button */}
@@ -64,10 +64,7 @@ export function DebateDirectoryPage() {
             Debate Directory
           </h1>
 
-          <NavLink
-            to={PATHS.CREATE_DEBATE}
-            className="inline-flex items-center justify-center px-5 py-2.5 bg-yellow-500 hover:bg-yellow-600 text-white dark:text-black rounded-xl shadow-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
-          >
+          <NavLink to={PATHS.CREATE_DEBATE} className="inline-flex button1">
             <svg
               className="w-5 h-5 mr-2"
               fill="none"

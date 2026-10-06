@@ -10,6 +10,7 @@
   --color-white-1000: #ffffff;
   --color-white-500: #787777;
   --color-white-250: #323131;
+
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
@@ -20,4 +21,8 @@
 .hide-scrollbar {
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
+}
+
+@utility button1 {
+  @apply px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-yellow-500 hover:bg-yellow-600 transition-colors;
 }

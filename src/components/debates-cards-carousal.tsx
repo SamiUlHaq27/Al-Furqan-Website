@@ -16,7 +16,7 @@ export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
   };
 
   return (
-    <div className="relative w-full max-w-7xl mx-auto py-8 px-6 md:px-12 group  dark:bg-[#0a0a0a]">
+    <div className="relative w-full max-w-7xl mx-auto py-8 px-6 md:px-12 group">
       {/* Header and Controls */}
       <div className="flex justify-between items-end mb-6">
         <div>
