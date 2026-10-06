@@ -1,4 +1,5 @@
-import { NavLink } from "react-router";
+import Image from "next/image";
+import Link from "next/link";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -9,19 +10,21 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* --- Brand & Description Section --- */}
           <div className="col-span-1 md:col-span-2">
-            <NavLink
-              to="#"
+            <Link
+              href="#"
               className="text-xl font-bold text-black dark:text-white flex items-center gap-2 mb-4"
             >
-              <img
+              <Image
                 src="/al-furqan-round-200x200.png"
                 alt="MyApp Logo"
                 className="w-8 h-8 object-contain"
+              width={200}
+                height={200}
               />
               <span>
                 Al <span className="text-yellow-500">Furqan</span>
               </span>
-            </NavLink>
+            </Link>
             <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xs">
               Building secure, scalable, and beautiful applications with modern
               web technologies.
@@ -35,28 +38,28 @@ export function Footer() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <NavLink
-                  to="#"
+                <Link
+                  href="#"
                   className="text-sm text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
                 >
                   About Us
-                </NavLink>
+                </Link>
               </li>
               <li>
-                <NavLink
-                  to="#"
+                <Link
+                  href="#"
                   className="text-sm text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
                 >
                   Careers
-                </NavLink>
+                </Link>
               </li>
               <li>
-                <NavLink
-                  to="#"
+                <Link
+                  href="#"
                   className="text-sm text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
                 >
                   Contact
-                </NavLink>
+                </Link>
               </li>
             </ul>
           </div>
@@ -68,20 +71,20 @@ export function Footer() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <NavLink
-                  to="#"
+                <Link
+                  href="#"
                   className="text-sm text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
                 >
                   Privacy Policy
-                </NavLink>
+                </Link>
               </li>
               <li>
-                <NavLink
-                  to="#"
+                <Link
+                  href="#"
                   className="text-sm text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
                 >
                   Terms of Service
-                </NavLink>
+                </Link>
               </li>
             </ul>
           </div>

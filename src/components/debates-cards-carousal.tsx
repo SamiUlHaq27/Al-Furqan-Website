@@ -1,6 +1,8 @@
+"use client";
+
 import { useRef } from "react";
-import { NavLink } from "react-router";
-import { BASE_URL, createSlug, type DebateType } from "../utils";
+import Link from "next/link";
+import { createSlug, type DebateType } from "../utils";
 
 export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -81,8 +83,8 @@ export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
             key={debate.id}
             className="snap-start shrink-0 w-[85%] md:w-[45%] lg:w-[30%]"
           >
-            <NavLink
-              to={`/debate/${createSlug(debate.title)}?id=${debate.id}`}
+            <Link
+              href={`/debate/${createSlug(debate.title)}?id=${debate.id}`}
               // Added overflow-hidden and group/card for hover effects
               className="relative flex flex-col h-full rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 hover:border-yellow-500 dark:hover:border-yellow-500 hover:-translate-y-1 hover:shadow-md transition-all duration-300 overflow-hidden group/card"
             >
@@ -94,8 +96,8 @@ export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
                   backgroundImage: `url('${
                     debate?.imageUrl ||
                     (index % 2 == 0
-                      ? BASE_URL + "/images/debate-1.png"
-                      : BASE_URL + "/images/debate-2.png")
+                      ? "/images/debate-1.png"
+                      : "/images/debate-2.png")
                   }')`,
                 }}
               ></div>
@@ -167,7 +169,7 @@ export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
                   </div>
                 </div>
               </div>
-            </NavLink>
+            </Link>
           </div>
         ))}
       </div>

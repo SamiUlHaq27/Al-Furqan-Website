@@ -1,11 +1,21 @@
+"use client";
+
 import { useEffect, useState, type ReactNode } from "react";
 import { ThemeContext } from "./theme.ctx";
 import { WrappedLocalStorage } from "../utils/wrappers";
 
 export function ThemeContextProvider({ children }: { children: ReactNode }) {
-  const [isDarkMode, changeTheme] = useState<boolean>(
-    WrappedLocalStorage.get("theme") === "true" ? true : false,
-  );
+  // Start with `false` so server and client markup match, then sync with
+  // localStorage after mount (the inline script in the root layout already
+  // applied the `dark` class before paint, so there is no flash).
+  const [isDarkMode, changeTheme] = useState<boolean>(false);
+  const [hydrated, setHydrated] = useState<boolean>(false);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    changeTheme(WrappedLocalStorage.get("theme") === "true");
+    setHydrated(true);
+  }, []);
 
   const switchTheme = () => {
     WrappedLocalStorage.set("theme", `${!isDarkMode}`);
@@ -13,11 +23,12 @@ export function ThemeContextProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    const root = document.querySelector("html");
-    if (isDarkMode) root?.classList?.add("dark");
-    else root?.classList?.remove("dark", "light");
+    if (!hydrated) return;
+    const root = document.documentElement;
+    if (isDarkMode) root.classList.add("dark");
+    else root.classList.remove("dark", "light");
     localStorage.setItem("isDarkMode", `${isDarkMode}`);
-  }, [isDarkMode]);
+  }, [isDarkMode, hydrated]);
 
   return (
     <ThemeContext.Provider value={{ isDarkMode, switchTheme }}>

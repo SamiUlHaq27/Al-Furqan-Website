@@ -1,9 +1,12 @@
+"use client";
+
 import { useState } from "react";
-import { NavLink, useNavigate } from "react-router";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { PATHS } from "../../utils";
 
 export function Signup() {
-  const navigate = useNavigate();
+  const router = useRouter();
   // Explicitly type your state variables
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [email, setEmail] = useState<string>("");
@@ -14,7 +17,7 @@ export function Signup() {
   const handleSignup = (e: React.SubmitEvent<HTMLFormElement>): void => {
     e.preventDefault();
     console.log("Authenticating:", { email, password });
-    navigate(PATHS.VERIFY_OTP);
+    router.push(PATHS.VERIFY_OTP);
   };
 
   return (
@@ -184,12 +187,12 @@ export function Signup() {
       <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
         <p>
           Already have an account?{" "}
-          <NavLink
-            to={PATHS.LOGIN}
+          <Link
+            href={PATHS.LOGIN}
             className="text-yellow-600 dark:text-yellow-500 hover:underline font-medium"
           >
             Login now
-          </NavLink>
+          </Link>
         </p>
       </div>
     </div>

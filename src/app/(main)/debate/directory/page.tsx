@@ -1,5 +1,5 @@
-import { NavLink } from "react-router";
-import { createSlug, PATHS } from "../utils"; // Adjust path as needed
+import Link from "next/link";
+import { createSlug, PATHS } from "@/utils"; // Adjust path as needed
 
 // --- Minimal Dummy Data ---
 const DEBATES_LIST = [
@@ -53,7 +53,7 @@ const DEBATES_LIST = [
   },
 ];
 
-export function DebateDirectoryPage() {
+export default function DebateDirectoryPage() {
   return (
     <div className="w-full animate-fade-in p-6">
       {/* Header, CTA, & Search Bar */}
@@ -64,7 +64,7 @@ export function DebateDirectoryPage() {
             Debate Directory
           </h1>
 
-          <NavLink to={PATHS.CREATE_DEBATE} className="inline-flex button1">
+          <Link href={PATHS.CREATE_DEBATE} className="inline-flex button1">
             <svg
               className="w-5 h-5 mr-2"
               fill="none"
@@ -79,7 +79,7 @@ export function DebateDirectoryPage() {
               />
             </svg>
             Start a Debate
-          </NavLink>
+          </Link>
         </div>
 
         {/* Search & Filter */}
@@ -120,9 +120,9 @@ export function DebateDirectoryPage() {
       {/* Grid Layout for Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {DEBATES_LIST.map((debate) => (
-          <NavLink
+          <Link
             key={debate.id}
-            to={`/debate/${createSlug(debate.title)}?id=${debate.id}`}
+            href={`/debate/${createSlug(debate.title)}?id=${debate.id}`}
             className="flex flex-col h-full bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-6 hover:border-yellow-500 dark:hover:border-yellow-500 hover:-translate-y-1 hover:shadow-md transition-all duration-300 group"
           >
             {/* Top Row: Badges */}
@@ -190,7 +190,7 @@ export function DebateDirectoryPage() {
                 })}
               </div>
             </div>
-          </NavLink>
+          </Link>
         ))}
       </div>
     </div>

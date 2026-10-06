@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useCallback } from "react";
 import type { CommentType } from "../utils";
 import { CommentForm } from "../forms";
