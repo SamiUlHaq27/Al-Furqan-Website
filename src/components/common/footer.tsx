@@ -5,14 +5,14 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0a0a0a] transition-colors duration-300 mt-auto">
+    <footer className="w-full border-t border-subtle bg-surface transition-colors duration-300 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* --- Brand & Description Section --- */}
           <div className="col-span-1 md:col-span-2">
             <Link
               href="#"
-              className="text-xl font-bold text-black dark:text-white flex items-center gap-2 mb-4"
+              className="text-xl font-bold text-primary flex items-center gap-2 mb-4"
             >
               <Image
                 src="/al-furqan-round-200x200.png"
@@ -22,10 +22,10 @@ export function Footer() {
                 height={200}
               />
               <span>
-                Al <span className="text-yellow-500">Furqan</span>
+                Al <span className="text-accent">Furqan</span>
               </span>
             </Link>
-            <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xs">
+            <p className="text-sm text-secondary max-w-xs">
               Building secure, scalable, and beautiful applications with modern
               web technologies.
             </p>
@@ -33,14 +33,14 @@ export function Footer() {
 
           {/* --- Company Links --- */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider mb-4">
               Company
             </h3>
             <ul className="space-y-3">
               <li>
                 <Link
                   href="#"
-                  className="text-sm text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
+                  className="text-sm text-secondary hover:text-accent transition-colors"
                 >
                   About Us
                 </Link>
@@ -48,7 +48,7 @@ export function Footer() {
               <li>
                 <Link
                   href="#"
-                  className="text-sm text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
+                  className="text-sm text-secondary hover:text-accent transition-colors"
                 >
                   Careers
                 </Link>
@@ -56,7 +56,7 @@ export function Footer() {
               <li>
                 <Link
                   href="#"
-                  className="text-sm text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
+                  className="text-sm text-secondary hover:text-accent transition-colors"
                 >
                   Contact
                 </Link>
@@ -66,14 +66,14 @@ export function Footer() {
 
           {/* --- Legal Links --- */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider mb-4">
               Legal
             </h3>
             <ul className="space-y-3">
               <li>
                 <Link
                   href="#"
-                  className="text-sm text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
+                  className="text-sm text-secondary hover:text-accent transition-colors"
                 >
                   Privacy Policy
                 </Link>
@@ -81,7 +81,7 @@ export function Footer() {
               <li>
                 <Link
                   href="#"
-                  className="text-sm text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-500 transition-colors"
+                  className="text-sm text-secondary hover:text-accent transition-colors"
                 >
                   Terms of Service
                 </Link>
@@ -91,8 +91,8 @@ export function Footer() {
         </div>
 
         {/* --- Bottom Bar (Copyright & Socials) --- */}
-        <div className="border-t border-gray-200 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-gray-500 dark:text-gray-400 text-center md:text-left">
+        <div className="border-t border-subtle pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-secondary text-center md:text-left">
             © {currentYear} MyApp Inc. All rights reserved.
           </p>
 
@@ -100,7 +100,7 @@ export function Footer() {
           <div className="flex space-x-6">
             <a
               href="#"
-              className="text-gray-400 hover:text-yellow-500 dark:hover:text-yellow-500 transition-colors"
+              className="text-muted hover:text-accent transition-colors"
             >
               <span className="sr-only">Twitter</span>
               <svg
@@ -114,7 +114,7 @@ export function Footer() {
             </a>
             <a
               href="#"
-              className="text-gray-400 hover:text-yellow-500 dark:hover:text-yellow-500 transition-colors"
+              className="text-muted hover:text-accent transition-colors"
             >
               <span className="sr-only">GitHub</span>
               <svg

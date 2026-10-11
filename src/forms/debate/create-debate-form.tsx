@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function DebateForm() {
+export function CreateDebateForm() {
   // State for dynamic options
   const [options, setOptions] = useState<string[]>(["", ""]);
 
@@ -50,12 +50,12 @@ export function DebateForm() {
 
   return (
     <div className="w-full max-w-3xl mx-auto animate-fade-in p-6">
-      <div className="bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-8 transition-colors duration-300">
-        <div className="mb-8 border-b border-gray-200 dark:border-gray-800 pb-6">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+      <div className="bg-surface rounded-2xl shadow-sm border border-subtle p-8 transition-colors duration-300">
+        <div className="mb-8 border-b border-subtle pb-6">
+          <h1 className="text-3xl font-bold text-primary mb-2">
             Open a New Debate
           </h1>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">
+          <p className="text-secondary text-sm">
             Propose a new topic for the community to discuss. Define the main
             arguments, stances, and attach supporting evidence.
           </p>
@@ -66,7 +66,7 @@ export function DebateForm() {
           <div>
             <label
               htmlFor="title"
-              className="block text-sm font-semibold text-gray-900 dark:text-gray-200 mb-2"
+              className="block text-sm font-semibold text-primary mb-2"
             >
               Debate Title
             </label>
@@ -74,7 +74,7 @@ export function DebateForm() {
               type="text"
               id="title"
               placeholder="e.g., Standardizing Weighted Voting for the Truth Ledger"
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-[#0a0a0a] text-gray-900 dark:text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none"
+              className="w-full px-4 py-3 rounded-lg border border-subtle bg-base text-primary focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none"
               required
             />
           </div>
@@ -83,13 +83,13 @@ export function DebateForm() {
           <div>
             <label
               htmlFor="category"
-              className="block text-sm font-semibold text-gray-900 dark:text-gray-200 mb-2"
+              className="block text-sm font-semibold text-primary mb-2"
             >
               Category
             </label>
             <select
               id="category"
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-[#0a0a0a] text-gray-900 dark:text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none"
+              className="w-full px-4 py-3 rounded-lg border border-subtle bg-base text-primary focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none"
             >
               <option value="technology">Technology & AI</option>
               <option value="politics">Civics & Policy</option>
@@ -102,7 +102,7 @@ export function DebateForm() {
           <div>
             <label
               htmlFor="argument"
-              className="block text-sm font-semibold text-gray-900 dark:text-gray-200 mb-2"
+              className="block text-sm font-semibold text-primary mb-2"
             >
               Your Opening Argument
             </label>
@@ -110,17 +110,17 @@ export function DebateForm() {
               id="argument"
               rows={5}
               placeholder="Lay out the foundation of this debate..."
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-[#0a0a0a] text-gray-900 dark:text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none resize-y"
+              className="w-full px-4 py-3 rounded-lg border border-subtle bg-base text-primary focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none resize-y"
               required
             ></textarea>
           </div>
 
           {/* DYNAMIC OPTIONS LIST */}
-          <div className="p-5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-[#111]">
-            <label className="block text-sm font-semibold text-gray-900 dark:text-gray-200 mb-1">
+          <div className="p-5 rounded-xl border border-subtle bg-base/80">
+            <label className="block text-sm font-semibold text-primary mb-1">
               Debate Options / Stances
             </label>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
+            <p className="text-xs text-secondary mb-4">
               Provide the possible choices participants can align with. You need
               at least 2 options.
             </p>
@@ -128,7 +128,7 @@ export function DebateForm() {
             <div className="space-y-3">
               {options.map((option, index) => (
                 <div key={index} className="flex gap-3 items-center group">
-                  <span className="text-sm font-bold text-gray-400 dark:text-gray-600 w-6 text-center">
+                  <span className="text-sm font-bold text-muted w-6 text-center">
                     {index + 1}.
                   </span>
                   <input
@@ -142,7 +142,7 @@ export function DebateForm() {
                           ? "e.g., Disagree"
                           : "Add another stance..."
                     }
-                    className="flex-grow px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none"
+                    className="flex-grow px-4 py-2.5 rounded-lg border border-subtle bg-surface text-primary focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none"
                     required
                   />
 
@@ -150,7 +150,7 @@ export function DebateForm() {
                     <button
                       type="button"
                       onClick={() => handleRemoveOption(index)}
-                      className="p-2.5 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                      className="p-2.5 text-muted hover:text-danger hover:bg-danger-soft rounded-lg transition-colors"
                       title="Remove option"
                     >
                       <svg
@@ -177,7 +177,7 @@ export function DebateForm() {
             <button
               type="button"
               onClick={handleAddOption}
-              className="mt-4 flex items-center text-sm text-yellow-600 dark:text-yellow-500 hover:text-yellow-700 dark:hover:text-yellow-400 transition-colors ml-9"
+              className="mt-4 flex items-center text-sm text-accent hover:text-accent-hover transition-colors ml-9"
             >
               <svg
                 className="w-4 h-4 mr-1.5"
@@ -198,15 +198,15 @@ export function DebateForm() {
 
           {/* --- NEW: FILE ATTACHMENT SECTION --- */}
           <div>
-            <label className="block text-sm font-semibold text-gray-900 dark:text-gray-200 mb-2">
+            <label className="block text-sm font-semibold text-primary mb-2">
               Attach Evidence (Files & Photos)
             </label>
 
             {/* Custom Upload Dropzone */}
-            <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 dark:border-gray-700 border-dashed rounded-xl hover:border-yellow-500 dark:hover:border-yellow-500 transition-colors bg-gray-50 dark:bg-[#0a0a0a]">
+            <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-subtle border-dashed rounded-xl hover:border-accent transition-colors bg-base">
               <div className="space-y-1 text-center">
                 <svg
-                  className="mx-auto h-12 w-12 text-gray-400"
+                  className="mx-auto h-12 w-12 text-muted"
                   stroke="currentColor"
                   fill="none"
                   viewBox="0 0 48 48"
@@ -219,10 +219,10 @@ export function DebateForm() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <div className="flex text-sm text-gray-600 dark:text-gray-400 justify-center">
+                <div className="flex text-sm text-secondary justify-center">
                   <label
                     htmlFor="file-upload"
-                    className="relative cursor-pointer rounded-md font-medium text-yellow-600 dark:text-yellow-500 hover:text-yellow-500 focus-within:outline-none"
+                    className="relative cursor-pointer rounded-md font-medium text-accent hover:text-accent-hover focus-within:outline-none"
                   >
                     <span>Upload a file</span>
                     <input
@@ -236,7 +236,7 @@ export function DebateForm() {
                   </label>
                   <p className="pl-1">or drag and drop</p>
                 </div>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-secondary">
                   PNG, JPG, PDF, DOCX up to 10MB
                 </p>
               </div>
@@ -248,11 +248,11 @@ export function DebateForm() {
                 {files.map((file, index) => (
                   <li
                     key={index}
-                    className="flex items-center justify-between p-3 bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-gray-800 rounded-lg"
+                    className="flex items-center justify-between p-3 bg-base border border-subtle rounded-lg"
                   >
                     <div className="flex items-center gap-3 overflow-hidden">
                       <svg
-                        className="w-5 h-5 text-gray-400 flex-shrink-0"
+                        className="w-5 h-5 text-muted flex-shrink-0"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -264,17 +264,17 @@ export function DebateForm() {
                           d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
                         />
                       </svg>
-                      <span className="text-sm text-gray-700 dark:text-gray-300 truncate">
+                      <span className="text-sm text-primary truncate">
                         {file.name}
                       </span>
-                      <span className="text-xs text-gray-500 flex-shrink-0">
+                      <span className="text-xs text-secondary flex-shrink-0">
                         ({formatFileSize(file.size)})
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleRemoveFile(index)}
-                      className="ml-4 text-gray-400 hover:text-red-500 transition-colors flex-shrink-0"
+                      className="ml-4 text-muted hover:text-danger transition-colors flex-shrink-0"
                     >
                       <svg
                         className="w-5 h-5"
@@ -297,9 +297,9 @@ export function DebateForm() {
           </div>
 
           {/* Guidelines / Warning */}
-          <div className="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-900/30 flex items-start gap-3">
+          <div className="p-4 rounded-xl bg-warning-soft border border-warning/30 flex items-start gap-3">
             <svg
-              className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5"
+              className="w-5 h-5 text-warning flex-shrink-0 mt-0.5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -311,17 +311,17 @@ export function DebateForm() {
                 d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <p className="text-sm text-blue-800 dark:text-blue-300">
+            <p className="text-sm text-warning">
               New debates will be reviewed by the AI moderation system for
               duplicate topics and inflammatory language before going live.
             </p>
           </div>
 
           {/* Submit Button - Updated styling per your request */}
-          <div className="pt-4 border-t border-gray-200 dark:border-gray-800 flex justify-end">
+          <div className="pt-4 border-t border-subtle flex justify-end">
             <button
               type="submit"
-              className="px-6 py-3 bg-yellow-500 hover:bg-yellow-600 text-white dark:text-black rounded-lg shadow-sm transition-colors flex items-center gap-2"
+              className="px-6 py-3 button1 flex items-center gap-2"
             >
               Submit Proposal
               <svg

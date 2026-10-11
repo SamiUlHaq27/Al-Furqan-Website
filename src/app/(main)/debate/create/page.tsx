@@ -1,5 +1,5 @@
-import { DebateForm } from "@/forms";
+import { CreateDebateForm } from "@/forms";
 
 export default function CreateDebatePage() {
-  return <DebateForm />;
+  return <CreateDebateForm />;
 }

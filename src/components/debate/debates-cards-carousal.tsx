@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { createSlug, type DebateType } from "../utils";
+import { createSlug, type DebateType } from "../../utils";
 
 export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -22,10 +22,10 @@ export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
       {/* Header and Controls */}
       <div className="flex justify-between items-end mb-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+          <h2 className="text-2xl font-bold text-primary">
             Trending Debates
           </h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <p className="text-sm text-secondary mt-1">
             Click to view full evidence logs and timelines.
           </p>
         </div>
@@ -34,7 +34,7 @@ export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
         <div className="hidden md:flex gap-2">
           <button
             onClick={() => scroll("left")}
-            className="p-2 rounded-full bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:text-yellow-500 hover:border-yellow-500 transition-colors shadow-sm"
+            className="p-2 rounded-full bg-surface border border-subtle text-secondary hover:text-accent hover:border-accent transition-colors shadow-sm"
             aria-label="Scroll left"
           >
             <svg
@@ -53,7 +53,7 @@ export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
           </button>
           <button
             onClick={() => scroll("right")}
-            className="p-2 rounded-full bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:text-yellow-500 hover:border-yellow-500 transition-colors shadow-sm"
+            className="p-2 rounded-full bg-surface border border-subtle text-secondary hover:text-accent hover:border-accent transition-colors shadow-sm"
             aria-label="Scroll right"
           >
             <svg
@@ -86,7 +86,7 @@ export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
             <Link
               href={`/debate/${createSlug(debate.title)}?id=${debate.id}`}
               // Added overflow-hidden and group/card for hover effects
-              className="relative flex flex-col h-full rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 hover:border-yellow-500 dark:hover:border-yellow-500 hover:-translate-y-1 hover:shadow-md transition-all duration-300 overflow-hidden group/card"
+              className="relative flex flex-col h-full rounded-2xl shadow-sm border border-subtle hover:border-accent hover:-translate-y-1 hover:shadow-md transition-all duration-300 overflow-hidden group/card"
             >
               {/* The Background Image */}
               {/* Replace the URL with your actual image source from the debate data, e.g., debate.imageUrl */}
@@ -151,7 +151,7 @@ export function DebatesCardsCarousel({ debates }: { debates: DebateType[] }) {
                     <span>{debate.events?.length || 0} Events</span>
                   </div>
 
-                  <div className="flex items-center gap-1 text-yellow-400 font-medium opacity-0 group-hover/card:opacity-100 transition-opacity transform -translate-x-2.5 group-hover/card:translate-x-0 duration-300">
+                  <div className="flex items-center gap-1 text-accent font-medium opacity-0 group-hover/card:opacity-100 transition-opacity transform -translate-x-2.5 group-hover/card:translate-x-0 duration-300">
                     Read More
                     <svg
                       className="w-4 h-4"

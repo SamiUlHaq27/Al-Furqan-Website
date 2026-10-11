@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/assets/styles/global.css";
-import { ThemeContextProvider } from "@/context";
+import { ThemeProvider } from "@/context";
 
 export const metadata: Metadata = {
   title: "Al Furqan",
@@ -18,8 +18,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
-        <ThemeContextProvider>{children}</ThemeContextProvider>
+      <body className="">
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

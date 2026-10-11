@@ -1,21 +1,21 @@
 import Link from "next/link";
-import { PATHS } from "../utils";
-import type { DebateType } from "../utils";
+import { PATHS } from "../../utils";
+import type { DebateType } from "../../utils";
 import { Fragment } from "react";
 
 export function Debate({ debate }: { debate: DebateType }) {
   return (
     <div
       key={debate.id}
-      className="bg-white dark:bg-[#1a1a1a] shadow-sm border border-gray-200 dark:border-gray-800 p-8 transition-colors duration-300"
+      className="bg-surface shadow-sm border border-subtle p-8 transition-colors duration-300"
     >
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
         {/* Left Side: Title and Date */}
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+          <h2 className="text-2xl font-bold text-primary mb-2">
             {debate.title}
           </h2>
-          <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+          <div className="flex items-center text-sm text-secondary">
             <svg
               className="w-4 h-4 mr-2"
               fill="none"
@@ -40,7 +40,7 @@ export function Debate({ debate }: { debate: DebateType }) {
 
         <Link
           href={PATHS.DEBATE_DETAILS(debate.title, debate.id)}
-          className="inline-flex items-center justify-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-lg text-white dark:text-black bg-yellow-500 hover:bg-yellow-600 transition-colors shadow-sm whitespace-nowrap"
+          className="inline-flex items-center justify-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-lg text-white bg-accent hover:bg-accent-hover transition-colors shadow-sm whitespace-nowrap"
         >
           View Full Debate
           <svg

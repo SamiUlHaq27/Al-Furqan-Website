@@ -1,2 +1,1 @@
-export * from "./theme.ctx";
-export * from "./theme.ctx.pvd";
+export * from "./theme-provider";

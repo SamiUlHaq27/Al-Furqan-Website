@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PATHS } from "../../utils";
 
-export function Signup() {
+export function SignupForm() {
   const router = useRouter();
   // Explicitly type your state variables
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -21,9 +21,9 @@ export function Signup() {
   };
 
   return (
-    <div className="w-full max-w-md bg-white dark:bg-white-250 rounded-2xl shadow-xl p-8 transition-colors duration-300">
+    <div className="w-full max-w-md bg-surface rounded-2xl shadow-xl p-8 transition-colors duration-300 border border-subtle">
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-black dark:text-white">
+        <h2 className="text-3xl font-bold text-primary">
           Create new account
         </h2>
       </div>
@@ -32,7 +32,7 @@ export function Signup() {
         <div>
           <label
             htmlFor="email"
-            className="block text-left text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+            className="block text-left text-sm font-medium text-secondary mb-1"
           >
             Email
           </label>
@@ -43,14 +43,14 @@ export function Signup() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white transition-colors outline-none"
+            className="w-full px-4 py-2 border border-subtle rounded-lg focus:ring-2 focus:ring-accent focus:border-accent bg-base text-primary transition-colors outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="password"
-            className="block text-left text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+            className="block text-left text-sm font-medium text-secondary mb-1"
           >
             Password
           </label>
@@ -62,11 +62,11 @@ export function Signup() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white transition-colors outline-none pr-10"
+              className="w-full px-4 py-2 border border-subtle rounded-lg focus:ring-2 focus:ring-accent focus:border-accent bg-base text-primary transition-colors outline-none pr-10"
             />
             <button
               type="button"
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-golden-1000"
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-accent"
               onClick={() => setShowPassword(!showPassword)}
               aria-label="Toggle password visibility"
             >
@@ -110,7 +110,7 @@ export function Signup() {
         <div>
           <label
             htmlFor="confirm-password"
-            className="block text-left text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+            className="block text-left text-sm font-medium text-secondary mb-1"
           >
             Confirm Password
           </label>
@@ -122,11 +122,11 @@ export function Signup() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white transition-colors outline-none pr-10"
+              className="w-full px-4 py-2 border border-subtle rounded-lg focus:ring-2 focus:ring-accent focus:border-accent bg-base text-primary transition-colors outline-none pr-10"
             />
             <button
               type="button"
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-golden-1000"
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-accent"
               onClick={() => setShowPassword(!showPassword)}
               aria-label="Toggle password visibility"
             >
@@ -169,27 +169,27 @@ export function Signup() {
 
         <button
           type="submit"
-          className="w-full bg-yellow-500 hover:bg-yellow-600 dark:bg-yellow-500 dark:hover:bg-yellow-600 text-white dark:text-black font-medium py-2.5 rounded-lg transition-colors"
+          className="w-full button1"
         >
           Sign Up
         </button>
       </form>
 
       {/* --- Divider --- */}
-      <div className="flex items-center text-center my-6 text-sm text-gray-500 dark:text-gray-400">
-        <div className="flex-1 border-b border-gray-200 dark:border-gray-700"></div>
+      <div className="flex items-center text-center my-6 text-sm text-secondary">
+        <div className="flex-1 border-b border-subtle"></div>
         <span className="px-4">Or</span>
-        <div className="flex-1 border-b border-gray-200 dark:border-gray-700"></div>
+        <div className="flex-1 border-b border-subtle"></div>
       </div>
 
       {/* --- Secondary Actions --- */}
 
-      <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
+      <div className="mt-6 text-center text-sm text-secondary">
         <p>
           Already have an account?{" "}
           <Link
             href={PATHS.LOGIN}
-            className="text-yellow-600 dark:text-yellow-500 hover:underline font-medium"
+            className="text-accent hover:underline font-medium"
           >
             Login now
           </Link>
