@@ -2,7 +2,7 @@
 
 import { useState, Fragment } from "react";
 import type { CommentType, TimelineEventType } from "@/utils";
-import { CommentForm } from "@/forms";
+import { PostCommentForm } from "@/forms";
 import { CommentItem } from "@/components";
 
 const DUMMY_DEBATE = {
@@ -302,7 +302,7 @@ export default function DebateDetailsPage() {
             </div>
 
             {showCommentForm && (
-              <CommentForm onCancel={() => setShowCommentForm(false)} />
+              <PostCommentForm onCancel={() => setShowCommentForm(false)} />
             )}
 
             {/* The Existing Comment List */}

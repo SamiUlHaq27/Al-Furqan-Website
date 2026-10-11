@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 
-export function CommentForm({
+export function PostCommentForm({
   onCancel,
   submitText = "Post Argument",
 }: {
@@ -26,14 +26,14 @@ export function CommentForm({
 
   return (
     <form
-      className="bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-gray-800 rounded-xl p-6 mb-6 animate-fade-in"
+      className="bg-base border border-subtle rounded-xl p-6 mb-6 animate-fade-in"
       onSubmit={(e) => {
         e.preventDefault(); /* Handle submit logic here */
       }}
     >
       <div className="mb-5">
-        <label className="block text-sm font-semibold text-gray-900 dark:text-gray-200 mb-3">
-          Select Your Stance <span className="text-red-500">*</span>
+        <label className="block text-sm font-semibold text-primary mb-3">
+          Select Your Stance <span className="text-danger">*</span>
         </label>
         <div className="flex flex-wrap gap-3">
           {["Agreed", "Neutral", "Disagreed"].map((option) => (
@@ -44,11 +44,11 @@ export function CommentForm({
               className={`px-4 py-2 rounded-lg text-sm font-bold border transition-all ${
                 stance === option
                   ? option === "Agreed"
-                    ? "bg-green-100 border-green-500 text-green-700 dark:bg-green-900/30 dark:border-green-500 dark:text-green-400"
+                    ? "bg-success-soft border-success text-success"
                     : option === "Disagreed"
-                      ? "bg-red-100 border-red-500 text-red-700 dark:bg-red-900/30 dark:border-red-500 dark:text-red-400"
-                      : "bg-gray-200 border-gray-500 text-gray-800 dark:bg-gray-700 dark:border-gray-500 dark:text-gray-200"
-                  : "bg-white border-gray-200 text-gray-600 hover:border-gray-300 dark:bg-[#1a1a1a] dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600"
+                      ? "bg-danger-soft border-danger text-danger"
+                      : "bg-surface-hover border-subtle text-primary"
+                  : "bg-surface border-subtle text-secondary hover:border-accent"
               }`}
             >
               {option}
@@ -58,15 +58,15 @@ export function CommentForm({
       </div>
 
       <div className="mb-4">
-        <label className="block text-sm font-semibold text-gray-900 dark:text-gray-200 mb-2">
-          Your Argument <span className="text-red-500">*</span>
+        <label className="block text-sm font-semibold text-primary mb-2">
+          Your Argument <span className="text-danger">*</span>
         </label>
         <textarea
           rows={3}
           placeholder="State your case and provide supporting context..."
           value={content}
           onChange={(e) => setContent(e.target.value)}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none resize-y"
+          className="w-full px-4 py-3 rounded-lg border border-subtle bg-surface text-primary focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none resize-y"
           required
         />
       </div>
@@ -76,10 +76,10 @@ export function CommentForm({
         <div className="flex items-center gap-4 mb-3">
           <label
             htmlFor={`evidence-upload-${uploadId}`}
-            className="cursor-pointer inline-flex items-center px-4 py-2 bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-gray-700 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#222] transition-colors shadow-sm"
+            className="cursor-pointer inline-flex items-center px-4 py-2 bg-surface border border-subtle rounded-lg text-sm font-medium text-secondary hover:bg-surface-hover transition-colors shadow-sm"
           >
             <svg
-              className="w-4 h-4 mr-2 text-gray-500"
+              className="w-4 h-4 mr-2 text-muted"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -100,7 +100,7 @@ export function CommentForm({
             className="sr-only"
             onChange={handleFileChange}
           />
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-secondary">
             Audio, Video, or Images allowed
           </span>
         </div>
@@ -110,13 +110,13 @@ export function CommentForm({
             {files.map((file, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-2 px-3 py-1.5 bg-gray-200 dark:bg-gray-800 rounded-md text-xs font-medium text-gray-700 dark:text-gray-300"
+                className="flex items-center gap-2 px-3 py-1.5 bg-surface-hover rounded-md text-xs font-medium text-primary"
               >
                 <span className="truncate max-w-37.5">{file.name}</span>
                 <button
                   type="button"
                   onClick={() => removeFile(idx)}
-                  className="text-gray-500 hover:text-red-500"
+                  className="text-secondary hover:text-danger"
                 >
                   <svg
                     className="w-3.5 h-3.5"
@@ -139,12 +139,12 @@ export function CommentForm({
       </div>
 
       {/* Action Buttons */}
-      <div className="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-800">
+      <div className="flex justify-end gap-3 pt-4 border-t border-subtle">
         {onCancel && (
           <button
             type="button"
             onClick={onCancel}
-            className="px-5 py-2.5 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-lg transition-colors"
+            className="px-5 py-2.5 text-sm font-medium text-secondary hover:bg-surface-hover rounded-lg transition-colors"
           >
             Cancel
           </button>
@@ -152,7 +152,7 @@ export function CommentForm({
         <button
           type="submit"
           disabled={!stance || !content.trim()}
-          className="px-6 py-2.5 bg-yellow-500 hover:bg-yellow-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-lg shadow-sm transition-colors"
+          className="px-6 py-2.5 button1 disabled:opacity-50 disabled:cursor-not-allowed font-bold"
         >
           {submitText}
         </button>

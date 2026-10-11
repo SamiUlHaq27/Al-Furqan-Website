@@ -1,3 +1,3 @@
-export * from "./login";
-export * from "./signup";
-export * from "./verify-otp";
+export * from "./login-form";
+export * from "./signup-form";
+export * from "./verify-otp-form";

@@ -1,2 +1,2 @@
-export * from "./comment-form";
-export * from "./debate-form";
+export * from "./create-debate-form";
+export * from "./post-comment-form";

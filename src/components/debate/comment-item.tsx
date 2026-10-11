@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import type { CommentType } from "../utils";
-import { CommentForm } from "../forms";
+import type { CommentType } from "../../utils";
+import { PostCommentForm } from "../../forms";
 
 export function CommentItem({ comment }: { comment: CommentType }) {
   const [showReplies, setShowReplies] = useState(false);
@@ -16,40 +16,40 @@ export function CommentItem({ comment }: { comment: CommentType }) {
     <div>
       <div className="flex gap-4">
         <div className="shrink-0">
-          <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 font-bold text-sm">
+          <div className="w-10 h-10 rounded-full bg-surface-hover flex items-center justify-center text-secondary font-bold text-sm">
             {comment.author.charAt(0)}
           </div>
         </div>
 
         <div className="grow">
           <div className="flex items-baseline gap-2 mb-1">
-            <span className="font-semibold text-gray-900 dark:text-white">
+            <span className="font-semibold text-primary">
               {comment.author}
             </span>
             <span
               className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                 comment.role === "Agreed"
-                  ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                  ? "bg-success-soft text-success"
                   : comment.role === "Disagreed"
-                    ? "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
-                    : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400"
+                    ? "bg-danger-soft text-danger"
+                    : "bg-surface-hover text-secondary"
               }`}
             >
               {comment.role}
             </span>
-            <span className="text-xs text-gray-500 ml-auto">
+            <span className="text-xs text-secondary ml-auto">
               {comment.timeAgo}
             </span>
           </div>
 
-          <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed mb-3">
+          <p className="text-secondary text-sm leading-relaxed mb-3">
             {comment.content}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-gray-500 dark:text-gray-400 mt-3 mb-4">
-            <div className="flex items-center gap-1 bg-gray-50 dark:bg-[#2a2a2a] rounded-lg p-1 border border-gray-200 dark:border-gray-700">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-secondary mt-3 mb-4">
+            <div className="flex items-center gap-1 bg-base rounded-lg p-1 border border-subtle">
               <button
-                className="p-1 hover:text-green-600 dark:hover:text-green-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"
+                className="p-1 hover:text-success hover:bg-surface-hover rounded transition-colors"
                 title="Upvote"
               >
                 <svg
@@ -66,11 +66,11 @@ export function CommentItem({ comment }: { comment: CommentType }) {
                   />
                 </svg>
               </button>
-              <span className="px-1 text-gray-700 dark:text-gray-300">
+              <span className="px-1 text-primary">
                 {comment.up_votes - comment.down_votes}
               </span>
               <button
-                className="p-1 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"
+                className="p-1 hover:text-danger hover:bg-surface-hover rounded transition-colors"
                 title="Downvote"
               >
                 <svg
@@ -93,7 +93,7 @@ export function CommentItem({ comment }: { comment: CommentType }) {
             <button
               type="button"
               onClick={toggleReplyForm}
-              className={`flex items-center gap-1 transition-colors ${showReplyForm ? "text-yellow-600 dark:text-yellow-500" : "hover:text-yellow-600 dark:hover:text-yellow-500"}`}
+              className={`flex items-center gap-1 transition-colors ${showReplyForm ? "text-accent" : "hover:text-accent"}`}
             >
               <svg
                 className="w-4 h-4"
@@ -114,7 +114,7 @@ export function CommentItem({ comment }: { comment: CommentType }) {
             {comment.replies && comment.replies.length > 0 && (
               <button
                 onClick={() => setShowReplies(!showReplies)}
-                className="flex items-center gap-1 text-yellow-600 dark:text-yellow-500 hover:text-yellow-700 dark:hover:text-yellow-400 font-semibold transition-colors"
+                className="flex items-center gap-1 text-accent hover:text-accent-hover font-semibold transition-colors"
               >
                 <svg
                   className={`w-4 h-4 transform transition-transform ${showReplies ? "rotate-180" : ""}`}
@@ -135,9 +135,9 @@ export function CommentItem({ comment }: { comment: CommentType }) {
               </button>
             )}
 
-            <div className="h-4 w-px bg-gray-300 dark:bg-gray-700 hidden sm:block"></div>
+            <div className="h-4 w-px bg-subtle hidden sm:block"></div>
 
-            <button className="flex items-center gap-1 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+            <button className="flex items-center gap-1 hover:text-primary transition-colors">
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -158,7 +158,7 @@ export function CommentItem({ comment }: { comment: CommentType }) {
       </div>
 
       {showReplyForm && (
-        <CommentForm
+        <PostCommentForm
           onCancel={() => setShowReplyForm(false)}
           submitText="Post Reply"
         />

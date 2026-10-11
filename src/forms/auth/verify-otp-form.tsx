@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { DarkModeBtn } from "../../components/dark-mode.btn";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PATHS } from "../../utils";
+import { ThemeSwitcherBtn } from "@/components";
 
-export function VerifyOtp() {
+export function VerifyOtpForm() {
   const router = useRouter();
   // State for 6-digit OTP
   const [otp, setOtp] = useState<string[]>(new Array(6).fill(""));
@@ -52,17 +52,17 @@ export function VerifyOtp() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-black p-4 transition-colors duration-300 relative">
+    <div className="min-h-screen flex items-center justify-center bg-base p-4 transition-colors duration-300 relative">
       <div className="absolute top-4 right-4">
-        <DarkModeBtn />
+        <ThemeSwitcherBtn />
       </div>
 
-      <div className="w-full max-w-md bg-white dark:bg-white-250 rounded-2xl shadow-xl p-8 transition-colors duration-300">
+      <div className="w-full max-w-md bg-surface rounded-2xl shadow-xl p-8 transition-colors duration-300 border border-subtle">
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-black dark:text-white mb-2">
+          <h2 className="text-3xl font-bold text-primary mb-2">
             Verify Your Email
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-secondary">
             We&apos;ve sent a 6-digit verification code to your email.
           </p>
         </div>
@@ -81,7 +81,7 @@ export function VerifyOtp() {
                 value={digit}
                 onChange={(e) => handleChange(e, index)}
                 onKeyDown={(e) => handleKeyDown(e, index)}
-                className="w-12 h-14 text-center text-xl font-bold border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white transition-colors outline-none"
+                className="w-12 h-14 text-center text-xl font-bold border border-subtle rounded-lg focus:ring-2 focus:ring-accent focus:border-accent bg-base text-primary transition-colors outline-none"
               />
             ))}
           </div>
@@ -89,18 +89,18 @@ export function VerifyOtp() {
           <button
             type="submit"
             disabled={otp.some((digit) => digit === "")}
-            className="w-full bg-yellow-500 hover:bg-yellow-600 dark:bg-yellow-500 dark:hover:bg-yellow-600 text-white dark:text-black font-medium py-2.5 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full button1 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Verify Code
           </button>
         </form>
 
-        <div className="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+        <div className="mt-8 text-center text-sm text-secondary">
           <p>
             Didn&apos;t receive the code?{" "}
             <button
               type="button"
-              className="text-yellow-600 dark:text-yellow-500 hover:underline font-medium bg-transparent border-none p-0 cursor-pointer"
+              className="text-accent hover:underline font-medium bg-transparent border-none p-0 cursor-pointer"
               onClick={() => console.log("Resend code triggered")}
             >
               Resend now
@@ -109,7 +109,7 @@ export function VerifyOtp() {
           <div className="mt-4">
             <Link
               href={PATHS.LOGIN}
-              className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors text-sm font-medium"
+              className="text-secondary hover:text-primary transition-colors text-sm font-medium"
             >
               ← Back to login
             </Link>

@@ -1,5 +1,5 @@
-import { Login } from "@/forms";
+import { LoginForm } from "@/forms";
 
 export default function LoginPage() {
-  return <Login />;
+  return <LoginForm />;
 }

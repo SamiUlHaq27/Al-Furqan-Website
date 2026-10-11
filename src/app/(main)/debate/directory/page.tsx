@@ -60,7 +60,7 @@ export default function DebateDirectoryPage() {
       <div className="mb-10">
         {/* NEW: Flex container for Title and Button */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl font-bold text-primary">
             Debate Directory
           </h1>
 
@@ -87,7 +87,7 @@ export default function DebateDirectoryPage() {
           <div className="relative grow">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
               <svg
-                className="h-5 w-5 text-gray-400"
+                className="h-5 w-5 text-muted"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -103,11 +103,11 @@ export default function DebateDirectoryPage() {
             <input
               type="text"
               placeholder="Search debates by title or keyword..."
-              className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none shadow-sm"
+              className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-subtle bg-surface text-primary focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none shadow-sm"
             />
           </div>
 
-          <select className="px-4 py-3.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none min-w-45 shadow-sm cursor-pointer">
+          <select className="px-4 py-3.5 rounded-xl border border-subtle bg-surface text-primary focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none min-w-45 shadow-sm cursor-pointer">
             <option value="all">All Categories</option>
             <option value="tech">Technology & AI</option>
             <option value="civics">Civics & Policy</option>
@@ -123,28 +123,28 @@ export default function DebateDirectoryPage() {
           <Link
             key={debate.id}
             href={`/debate/${createSlug(debate.title)}?id=${debate.id}`}
-            className="flex flex-col h-full bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-6 hover:border-yellow-500 dark:hover:border-yellow-500 hover:-translate-y-1 hover:shadow-md transition-all duration-300 group"
+            className="flex flex-col h-full bg-surface rounded-2xl shadow-sm border border-subtle p-6 hover:border-accent hover:-translate-y-1 hover:shadow-md transition-all duration-300 group"
           >
             {/* Top Row: Badges */}
             <div className="flex items-center gap-2 mb-4">
               <span
                 className={`text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wide ${
                   debate.status === "Trending"
-                    ? "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
+                    ? "bg-danger-soft text-danger"
                     : debate.status === "Resolved"
-                      ? "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400"
-                      : "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                      ? "bg-surface-hover text-secondary"
+                      : "bg-success-soft text-success"
                 }`}
               >
                 {debate.status}
               </span>
-              <span className="text-xs font-semibold text-yellow-600 dark:text-yellow-500 bg-yellow-50 dark:bg-yellow-900/10 px-2.5 py-1 rounded-full">
+              <span className="text-xs font-semibold text-accent bg-accent/10 px-2.5 py-1 rounded-full">
                 {debate.category}
               </span>
             </div>
 
             {/* Title */}
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-yellow-500 transition-colors line-clamp-3">
+            <h2 className="text-xl font-bold text-primary mb-4 group-hover:text-accent transition-colors line-clamp-3">
               {debate.title}
             </h2>
 
@@ -152,7 +152,7 @@ export default function DebateDirectoryPage() {
             <div className="grow"></div>
 
             {/* Bottom Row: Meta Info */}
-            <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 pt-4 border-t border-gray-100 dark:border-gray-800/60 mt-4">
+            <div className="flex items-center justify-between text-sm text-secondary pt-4 border-t border-subtle mt-4">
               <div className="flex items-center" title="Total Participants">
                 <svg
                   className="w-4 h-4 mr-1.5"

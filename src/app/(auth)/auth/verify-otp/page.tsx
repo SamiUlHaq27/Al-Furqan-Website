@@ -1,5 +1,5 @@
-import { VerifyOtp } from "@/forms";
+import { VerifyOtpForm } from "@/forms";
 
 export default function VerifyOtpPage() {
-  return <VerifyOtp />;
+  return <VerifyOtpForm />;
 }

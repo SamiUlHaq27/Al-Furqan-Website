@@ -1,15 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { createSlug, type DebateType } from "../utils";
+import { createSlug, type DebateType } from "../../utils";
 
 export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setActiveIndex((prev) => (prev === debates.length - 1 ? 0 : prev + 1));
-  };
+  }, [debates.length]);
 
   const prevSlide = () => {
     setActiveIndex((prev) => (prev === 0 ? debates.length - 1 : prev - 1));
@@ -23,7 +23,7 @@ export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
 
     // Clears the interval when component unmounts or activeIndex changes (manual click)
     return () => clearInterval(interval);
-  }, [activeIndex, debates.length]);
+  }, [activeIndex, nextSlide]);
 
   if (!debates || debates.length === 0) return null;
 
@@ -35,9 +35,7 @@ export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
         // Fallback image if debate.imageUrl is missing
         const bgImage =
           debate.imageUrl ||
-          (index % 2 == 0
-            ? "/images/debate-1.png"
-            : "/images/debate-2.png");
+          (index % 2 == 0 ? "/images/debate-1.png" : "/images/debate-2.png");
 
         return (
           <div
@@ -106,7 +104,7 @@ export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
       {/* Hidden by default, fade in on hover (group-hover) */}
       <button
         onClick={prevSlide}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-sm border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-yellow-500"
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-sm border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent"
         aria-label="Previous slide"
       >
         <svg
@@ -126,7 +124,7 @@ export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
 
       <button
         onClick={nextSlide}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-sm border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-yellow-500"
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-sm border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent"
         aria-label="Next slide"
       >
         <svg
@@ -152,7 +150,7 @@ export function DebatesHeroCarousal({ debates }: { debates: DebateType[] }) {
             onClick={() => setActiveIndex(index)}
             className={`h-2 rounded-full transition-all duration-500 ${
               index === activeIndex
-                ? "w-8 bg-yellow-500"
+                ? "w-8 bg-accent"
                 : "w-2 bg-white/50 hover:bg-white/80"
             }`}
             aria-label={`Go to slide ${index + 1}`}
